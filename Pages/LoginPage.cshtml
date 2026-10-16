@@ -1,0 +1,116 @@
+﻿@page
+@model MantapBases.Pages.LoginPageModel
+@{
+    Layout = null;
+}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sign In | MantapBases</title>
+    <link rel="stylesheet" href="~/css/loginpage.css">
+</head>
+<body>
+    <main class="container">
+
+        <!-- LEFT PANEL -->
+        <section class="left">
+            <div class="brand">
+                <a asp-page="/Index" style="text-decoration:none; display:flex; align-items:center; gap:10px;">
+                    <span class="logo">M</span>
+                    <span class="brand-name">MantapBases</span>
+                </a>
+            </div>
+
+            <div class="hero">
+                <span class="tag">Form 4 Mathematics</span>
+                <h1>Master Number Bases with Confidence</h1>
+                <p class="sub">Learn conversions between Base 2, 5, 8 and 10 through interactive quizzes and clear, step-by-step solutions.</p>
+            </div>
+
+            <ul class="features">
+                <li>
+                    <span class="check">&#10003;</span>
+                    <div>
+                        <strong>Interactive Quizzes</strong>
+                        <small>Practise base conversions with instant feedback</small>
+                    </div>
+                </li>
+                <li>
+                    <span class="check">&#10003;</span>
+                    <div>
+                        <strong>Step-by-Step Solutions</strong>
+                        <small>See the full working behind every answer</small>
+                    </div>
+                </li>
+                <li>
+                    <span class="check">&#10003;</span>
+                    <div>
+                        <strong>Progress Tracking</strong>
+                        <small>Monitor your results and work towards your target grade</small>
+                    </div>
+                </li>
+            </ul>
+
+            <p class="left-footer">Aligned with the Malaysian secondary school mathematics syllabus</p>
+        </section>
+
+        <!-- RIGHT PANEL -->
+        <section class="right">
+            <div class="form-box">
+                <h2>Welcome back</h2>
+                <p class="muted">Sign in to continue your learning.</p>
+
+                <div class="tabs" role="tablist">
+                    <button type="button" class="tab active" data-role="pupil">Student</button>
+                    <button type="button" class="tab" data-role="admin">Admin</button>
+                </div>
+
+                <form method="post" id="loginForm" novalidate>
+                    <input type="hidden" name="Role" id="role" value="@Model.Role">
+
+                    <div class="field">
+                        <label for="username">Username or email</label>
+                        <input type="text" id="username" name="Username" value="@Model.Username"
+                               placeholder="Enter your username or email" autocomplete="username">
+                        <small class="error" id="userError"></small>
+                    </div>
+
+                    <div class="field">
+                        <div class="label-row">
+                            <label for="password">Password</label>
+                            <a href="#" class="link">Forgot password?</a>
+                        </div>
+                        <div class="pw-wrap">
+                            <input type="password" id="password" name="Password"
+                                   placeholder="Enter your password" autocomplete="current-password">
+                            <button type="button" id="togglePw" class="toggle">Show</button>
+                        </div>
+                        <small class="error" id="pwError"></small>
+                    </div>
+
+                    <label class="remember">
+                        <input type="checkbox" name="Remember" id="remember" value="true">
+                        Remember me on this device
+                    </label>
+
+                    <button type="submit" class="btn-primary">Sign In</button>
+                    <p class="server-error">@Model.ErrorMessage</p>
+                </form>
+
+                <div class="demo-box">
+                    <span>Demo accounts</span>
+                    <div>
+                        <a href="#" id="pupilDemo">Student</a>
+                        <a href="#" id="teacherDemo">Teacher</a>
+                    </div>
+                </div>
+
+                <p class="signup">Don't have an account? <a asp-page="/Register" class="link">Create one</a></p>
+            </div>
+        </section>
+
+    </main>
+    <script src="~/js/login.js"></script></body>
+</html>
