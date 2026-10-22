@@ -1,0 +1,566 @@
+﻿/* =====================================================
+   GLOBAL VARIABLES & THEME
+   ===================================================== */
+:root {
+    --bg-dark: #030712;
+    --navy: #0b1329;
+    --navy-light: #151f38;
+    --accent: #3b82f6;
+    --accent-dark: #2563eb;
+    --accent-2: #6366f1;
+    --violet: #8b5cf6;
+    --cyan: #06b6d4;
+    --text: #f8fafc;
+    --muted: #94a3b8;
+    --border: rgba(255, 255, 255, 0.12);
+    --border-hover: rgba(255, 255, 255, 0.25);
+    --surface: rgba(15, 23, 42, 0.65);
+    --danger: #f87171;
+    --grad: linear-gradient(135deg, #3b82f6 0%, #6366f1 50%, #8b5cf6 100%);
+    --grad-glow: linear-gradient(135deg, rgba(59, 130, 246, 0.4), rgba(99, 102, 241, 0.4), rgba(139, 92, 246, 0.4));
+}
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+::selection {
+    background: rgba(139, 92, 246, 0.4);
+    color: #fff;
+}
+
+body {
+    font-family: 'Plus Jakarta Sans', "Segoe UI", system-ui, -apple-system, sans-serif;
+    background: var(--bg-dark);
+    color: var(--text);
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 24px;
+    position: relative;
+    overflow-x: hidden;
+    -webkit-font-smoothing: antialiased;
+}
+
+    /* Ambient Glow Backgrounds */
+    body::before {
+        content: "";
+        position: fixed;
+        inset: 0;
+        background: radial-gradient(circle at 15% 20%, rgba(59, 130, 246, 0.15), transparent 45%), radial-gradient(circle at 85% 70%, rgba(139, 92, 246, 0.15), transparent 45%), radial-gradient(circle at 50% 50%, rgba(6, 182, 212, 0.08), transparent 50%);
+        z-index: -1;
+        pointer-events: none;
+    }
+
+/* =====================================================
+   MAIN CONTAINER (GLASS CARD)
+   ===================================================== */
+.container {
+    display: flex;
+    width: 100%;
+    max-width: 1040px;
+    min-height: 660px;
+    background: rgba(15, 23, 42, 0.7);
+    border: 1px solid var(--border);
+    border-radius: 24px;
+    overflow: hidden;
+    backdrop-filter: blur(24px);
+    -webkit-backdrop-filter: blur(24px);
+    box-shadow: 0 30px 70px -12px rgba(0, 0, 0, 0.6), 0 0 40px rgba(99, 102, 241, 0.12);
+    position: relative;
+}
+
+/* =====================================================
+   LEFT PANEL (HERO, EXAMPLES & FEATURES)
+   ===================================================== */
+.left {
+    flex: 1;
+    background: linear-gradient(160deg, rgba(21, 31, 56, 0.95), rgba(11, 19, 41, 0.95));
+    color: #fff;
+    padding: 44px;
+    display: flex;
+    flex-direction: column;
+    border-right: 1px solid var(--border);
+    position: relative;
+    overflow: hidden;
+}
+
+    .left::before {
+        content: "";
+        position: absolute;
+        top: -100px;
+        left: -100px;
+        width: 300px;
+        height: 300px;
+        background: radial-gradient(circle, rgba(59, 130, 246, 0.25), transparent 70%);
+        filter: blur(40px);
+        pointer-events: none;
+    }
+
+.brand {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.logo {
+    width: 40px;
+    height: 40px;
+    background: var(--grad);
+    border-radius: 12px;
+    display: grid;
+    place-items: center;
+    font-weight: 800;
+    font-size: 20px;
+    color: #fff;
+    box-shadow: 0 0 25px rgba(99, 102, 241, 0.5);
+}
+
+.brand-name {
+    font-size: 20px;
+    font-weight: 800;
+    letter-spacing: -0.3px;
+    background: linear-gradient(180deg, #ffffff 0%, #cbd5e1 100%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+}
+
+.hero {
+    margin-top: 36px;
+}
+
+.tag {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 0.6px;
+    text-transform: uppercase;
+    color: #38bdf8;
+    background: rgba(56, 189, 248, 0.1);
+    border: 1px solid rgba(56, 189, 248, 0.25);
+    padding: 6px 14px;
+    border-radius: 100px;
+}
+
+.hero h1 {
+    font-size: 32px;
+    line-height: 1.2;
+    margin: 16px 0 12px;
+    font-weight: 800;
+    letter-spacing: -0.8px;
+    color: #fff;
+}
+
+.sub {
+    font-size: 15px;
+    line-height: 1.6;
+    color: var(--muted);
+}
+
+/* Examples Grid */
+.examples {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 10px;
+    margin-top: 24px;
+}
+
+.example {
+    background: rgba(255, 255, 255, 0.03);
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    border-radius: 12px;
+    padding: 10px 12px;
+    transition: all 0.25s ease;
+}
+
+    .example:hover {
+        background: rgba(255, 255, 255, 0.06);
+        border-color: rgba(255, 255, 255, 0.15);
+    }
+
+    .example span {
+        display: block;
+        font-size: 11px;
+        color: var(--muted);
+        margin-bottom: 4px;
+        font-weight: 600;
+    }
+
+    .example strong {
+        font-family: 'JetBrains Mono', Consolas, monospace;
+        font-size: 13px;
+        color: #38bdf8;
+        font-weight: 700;
+    }
+
+/* Features List */
+.features {
+    list-style: none;
+    margin-top: 28px;
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+}
+
+    .features li {
+        display: flex;
+        align-items: flex-start;
+        gap: 14px;
+    }
+
+.check {
+    flex-shrink: 0;
+    width: 26px;
+    height: 26px;
+    border-radius: 9px;
+    background: rgba(99, 102, 241, 0.15);
+    border: 1px solid rgba(99, 102, 241, 0.3);
+    color: #38bdf8;
+    display: grid;
+    place-items: center;
+    font-size: 12px;
+    font-weight: 800;
+}
+
+.features strong {
+    display: block;
+    font-size: 14px;
+    font-weight: 700;
+    color: #f1f5f9;
+}
+
+.features small {
+    display: block;
+    margin-top: 2px;
+    font-size: 13px;
+    color: var(--muted);
+    line-height: 1.4;
+}
+
+/* =====================================================
+   RIGHT PANEL (FORM & INPUTS)
+   ===================================================== */
+.right {
+    flex: 1.15;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 40px 44px;
+    background: rgba(3, 7, 18, 0.4);
+}
+
+.form-box {
+    width: 100%;
+    max-width: 420px;
+}
+
+    .form-box.wide {
+        max-width: 440px;
+    }
+
+    .form-box h2 {
+        font-size: 28px;
+        font-weight: 800;
+        letter-spacing: -0.5px;
+        color: #fff;
+    }
+
+.muted {
+    color: var(--muted);
+    font-size: 14px;
+    margin: 6px 0 22px;
+}
+
+/* Role Selector Tabs */
+.tabs {
+    display: flex;
+    background: rgba(255, 255, 255, 0.04);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 4px;
+    margin-bottom: 20px;
+}
+
+.tab {
+    flex: 1;
+    border: none;
+    background: transparent;
+    padding: 10px;
+    border-radius: 10px;
+    font-size: 14px;
+    font-weight: 600;
+    font-family: inherit;
+    color: var(--muted);
+    cursor: pointer;
+    transition: all 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+    .tab:hover {
+        color: #fff;
+    }
+
+    .tab.active {
+        background: var(--grad);
+        color: #fff;
+        box-shadow: 0 4px 15px rgba(99, 102, 241, 0.35);
+    }
+
+/* Form Fields & Grid */
+.field {
+    margin-bottom: 16px;
+}
+
+.row-2 {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 14px;
+}
+
+label {
+    display: block;
+    font-size: 13px;
+    font-weight: 600;
+    color: #cbd5e1;
+    margin-bottom: 6px;
+}
+
+.field input[type="text"],
+.field input[type="email"],
+.field input[type="password"] {
+    width: 100%;
+    padding: 12px 14px;
+    font-family: inherit;
+    font-size: 14px;
+    color: #fff;
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    background: rgba(255, 255, 255, 0.03);
+    outline: none;
+    transition: all 0.25s ease;
+}
+
+.field input::placeholder {
+    color: #475569;
+}
+
+.field input:hover {
+    border-color: var(--border-hover);
+    background: rgba(255, 255, 255, 0.05);
+}
+
+.field input:focus {
+    border-color: var(--accent);
+    background: rgba(255, 255, 255, 0.07);
+    box-shadow: 0 0 0 4px rgba(59, 130, 246, 0.2);
+}
+
+.field input.invalid {
+    border-color: var(--danger);
+}
+
+.pw-wrap {
+    position: relative;
+}
+
+    .pw-wrap input {
+        padding-right: 68px !important;
+    }
+
+.toggle {
+    position: absolute;
+    right: 8px;
+    top: 50%;
+    transform: translateY(-50%);
+    border: none;
+    background: none;
+    font-family: inherit;
+    font-size: 12px;
+    font-weight: 700;
+    color: #38bdf8;
+    cursor: pointer;
+    padding: 6px 8px;
+    border-radius: 6px;
+    transition: background 0.2s;
+}
+
+    .toggle:hover {
+        background: rgba(56, 189, 248, 0.1);
+    }
+
+.error {
+    display: block;
+    min-height: 16px;
+    margin-top: 5px;
+    font-size: 12px;
+    color: var(--danger);
+}
+
+.server-error {
+    text-align: center;
+    font-size: 13px;
+    color: var(--danger);
+    margin-top: 12px;
+    min-height: 18px;
+}
+
+/* Password Strength Meter */
+.strength {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin: 2px 0 16px;
+}
+
+.bars {
+    display: flex;
+    gap: 6px;
+    flex: 1;
+}
+
+    .bars span {
+        height: 5px;
+        flex: 1;
+        border-radius: 3px;
+        background: rgba(255, 255, 255, 0.1);
+        transition: background 0.25s ease;
+    }
+
+    .bars.weak span:nth-child(1) {
+        background: #f87171;
+    }
+
+    .bars.fair span:nth-child(-n+2) {
+        background: #fbbf24;
+    }
+
+    .bars.good span:nth-child(-n+3) {
+        background: #38bdf8;
+    }
+
+    .bars.strong span {
+        background: #4ade80;
+    }
+
+.strength small {
+    font-size: 12px;
+    color: var(--muted);
+    min-width: 110px;
+    text-align: right;
+}
+
+/* Terms Checkbox */
+.remember {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-size: 13px;
+    font-weight: 500;
+    color: var(--muted);
+    margin: 4px 0 0;
+    cursor: pointer;
+}
+
+    .remember input {
+        width: 16px;
+        height: 16px;
+        accent-color: var(--accent);
+        border-radius: 4px;
+        cursor: pointer;
+    }
+
+.terms + .error {
+    margin-bottom: 14px;
+}
+
+/* Primary Button */
+.btn-primary {
+    width: 100%;
+    padding: 14px;
+    border: none;
+    border-radius: 12px;
+    background: var(--grad);
+    color: #fff;
+    font-family: inherit;
+    font-size: 15px;
+    font-weight: 700;
+    cursor: pointer;
+    box-shadow: 0 4px 20px rgba(99, 102, 241, 0.4);
+    transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+    .btn-primary:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 8px 30px rgba(99, 102, 241, 0.6);
+    }
+
+    .btn-primary:active {
+        transform: translateY(0);
+    }
+
+/* Links */
+.link {
+    color: #38bdf8;
+    font-size: 13px;
+    font-weight: 600;
+    text-decoration: none;
+    transition: color 0.2s;
+}
+
+    .link:hover {
+        color: #7dd3fc;
+        text-decoration: underline;
+    }
+
+.signup {
+    text-align: center;
+    font-size: 14px;
+    color: var(--muted);
+    margin-top: 22px;
+}
+
+/* =====================================================
+   RESPONSIVE LAYOUT
+   ===================================================== */
+@media (max-width: 860px) {
+    .container {
+        flex-direction: column;
+        border-radius: 20px;
+    }
+
+    .left {
+        padding: 32px 28px;
+        border-right: none;
+        border-bottom: 1px solid var(--border);
+    }
+
+    .hero {
+        margin-top: 24px;
+    }
+
+        .hero h1 {
+            font-size: 26px;
+        }
+
+    .examples,
+    .features {
+        display: none;
+    }
+
+    .right {
+        padding: 36px 24px;
+    }
+
+    .row-2 {
+        grid-template-columns: 1fr;
+        gap: 0;
+    }
+}
+
+/* Web Forms: the Create Account button is an <input>, so make it use the page font */
+input.btn-primary { font-family: inherit; }
