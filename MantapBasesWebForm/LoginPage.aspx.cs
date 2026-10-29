@@ -54,7 +54,7 @@ namespace MantapBasesWebForm
             if (string.Equals(user.Role, "admin", StringComparison.OrdinalIgnoreCase))
                 Go("~/AdminDashboard.aspx");
             else
-                Go("~/Default.aspx");
+                Go("~/PupilDashboard.aspx");
         }
     }
 }

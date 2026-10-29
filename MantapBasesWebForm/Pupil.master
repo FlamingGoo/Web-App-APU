@@ -1,0 +1,81 @@
+﻿<%@ Master Language="C#" AutoEventWireup="true" CodeBehind="Pupil.master.cs" Inherits="MantapBasesWebForm.PupilMaster" %>
+<!DOCTYPE html>
+<html lang="en">
+<head runat="server">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pupil Portal | MantapBases</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="anonymous">
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" runat="server" href="~/css/pupil.css" />
+</head>
+<body>
+    <form id="form1" runat="server">
+        <div class="app-layout">
+
+            <!-- PUPIL SIDEBAR -->
+            <aside class="sidebar" id="sidebar">
+                <div class="sidebar-top">
+                    <a href="PupilDashboard.aspx" class="brand">
+                        <span class="logo">Σ</span>
+                        <div class="brand-text">
+                            <span class="brand-title">MantapBases</span>
+                            <span class="brand-sub"><%: SiteInfo.PortalSubtitle %></span>
+                        </div>
+                    </a>
+
+                    <div class="nav-section-title">LEARN</div>
+                    <nav class="nav-menu">
+                        <a href="PupilDashboard.aspx" class="<%: NavClass("dashboard") %>"><span class="nav-ico">🏠</span> Dashboard</a>
+                        <a href="PupilTopics.aspx" class="<%: NavClass("topics") %>"><span class="nav-ico">📚</span> Topics</a>
+                        <a href="<%: MantapBasesWebForm.PupilLinks.Quiz %>" class="nav-item"><span class="nav-ico">📝</span> Questions / Quiz</a>
+                        <a href="<%: MantapBasesWebForm.PupilLinks.Progress %>" class="nav-item"><span class="nav-ico">📈</span> My Progress</a>
+                        <a href="PupilFeedback.aspx" class="<%: NavClass("feedback") %>"><span class="nav-ico">💬</span> Feedback</a>
+                    </nav>
+
+                    <div class="nav-section-title">ACCOUNT</div>
+                    <nav class="nav-menu">
+                        <a href="<%: MantapBasesWebForm.PupilLinks.Profile %>" class="nav-item"><span class="nav-ico">👤</span> Profile</a>
+                        <a href="Default.aspx" class="nav-item"><span class="nav-ico">🌐</span> Home Page</a>
+                        <asp:LinkButton ID="lnkLogout" runat="server" CssClass="nav-item nav-logout" CausesValidation="false"
+                            OnClick="lnkLogout_Click"><span class="nav-ico">🚪</span> Log Out</asp:LinkButton>
+                    </nav>
+                </div>
+
+                <div class="sidebar-foot">
+                    <span class="status-dot"></span>
+                    <div><strong><%: SiteInfo.CurriculumLabel %></strong><small>Form 4 · Number Bases</small></div>
+                </div>
+            </aside>
+
+            <!-- MAIN CONTENT -->
+            <main class="main-content">
+                <header class="topbar">
+                    <button type="button" class="menu-btn" aria-label="Menu">☰</button>
+                    <span class="portal-title"><%: PageHeading %></span>
+                    <span class="portal-pill">PUPIL PORTAL</span>
+                    <div class="user-profile">
+                        <div class="user-details">
+                            <strong><%: CurrentName %></strong>
+                            <small>Form 4 Pupil</small>
+                        </div>
+                        <div class="avatar"><%: CurrentInitials %></div>
+                    </div>
+                </header>
+
+                <div class="page-body">
+                    <asp:ContentPlaceHolder ID="MainContent" runat="server">
+                    </asp:ContentPlaceHolder>
+                </div>
+            </main>
+        </div>
+
+        <script src="<%: ResolveUrl("~/js/pupil.js") %>"></script>
+        <asp:ContentPlaceHolder ID="Scripts" runat="server">
+        </asp:ContentPlaceHolder>
+    </form>
+</body>
+</html>

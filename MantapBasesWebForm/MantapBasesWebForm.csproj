@@ -126,6 +126,14 @@
     <Content Include="ManageQuestions.aspx" />
     <Content Include="ManageStudents.aspx" />
     <Content Include="Settings.aspx" />
+    <!-- Pupil module (Pupil Dashboard, Topic List, Lesson, Feedback) -->
+    <Content Include="Pupil.master" />
+    <Content Include="PupilDashboard.aspx" />
+    <Content Include="PupilTopics.aspx" />
+    <Content Include="PupilLesson.aspx" />
+    <Content Include="PupilFeedback.aspx" />
+    <Content Include="css\pupil.css" />
+    <Content Include="js\pupil.js" />
     <Content Include="css\admindashboard.css" />
     <Content Include="css\home.css" />
     <Content Include="css\loginpage.css" />
@@ -260,6 +268,43 @@
     <Compile Include="Settings.aspx.designer.cs">
       <DependentUpon>Settings.aspx</DependentUpon>
     </Compile>
+    <!-- Pupil module -->
+    <Compile Include="Pupil.master.cs">
+      <DependentUpon>Pupil.master</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="Pupil.master.designer.cs">
+      <DependentUpon>Pupil.master</DependentUpon>
+    </Compile>
+    <Compile Include="PupilDashboard.aspx.cs">
+      <DependentUpon>PupilDashboard.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="PupilDashboard.aspx.designer.cs">
+      <DependentUpon>PupilDashboard.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="PupilTopics.aspx.cs">
+      <DependentUpon>PupilTopics.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="PupilTopics.aspx.designer.cs">
+      <DependentUpon>PupilTopics.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="PupilLesson.aspx.cs">
+      <DependentUpon>PupilLesson.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="PupilLesson.aspx.designer.cs">
+      <DependentUpon>PupilLesson.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="PupilFeedback.aspx.cs">
+      <DependentUpon>PupilFeedback.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="PupilFeedback.aspx.designer.cs">
+      <DependentUpon>PupilFeedback.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="Data\PupilData.cs" />
     <Compile Include="Data\Auth.cs" />
     <Compile Include="Data\DatabaseInitializer.cs" />
     <Compile Include="Data\Db.cs" />
