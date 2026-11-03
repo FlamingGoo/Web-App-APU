@@ -1,0 +1,80 @@
+/* =========================================================
+   Pupil pages (My Progress, Quiz Feedback)
+   Loaded after admindashboard.css, so it reuses its colours
+   (--primary, --green, --orange, --border-light ...).
+   ========================================================= */
+
+/* Level text inside a stat card ("Excellent", "Needs Remediation") */
+.stat-value.level-value { font-size: 20px; margin: 14px 0 10px; }
+
+/* "✓ Completed" / "In progress" under each topic card */
+.topic-state { margin-top: 12px; }
+.topic-state .badge-status { margin-left: 0; font-size: 11px; padding: 3px 8px; }
+
+/* Score badges in the history table read a little bigger */
+#historyTable .badge-status { font-size: 11px; padding: 3px 8px; margin-left: 0; }
+
+/* Big PASSED / NOT PASSED label */
+.result-badge { font-size: 16px !important; padding: 6px 12px !important; margin-left: 0 !important; border-radius: 8px !important; }
+
+/* ---------- Tips ---------- */
+.fb-tips { margin: 4px 0 0; padding-left: 20px; display: grid; gap: 8px; color: var(--text-dark); font-size: 14px; line-height: 1.55; }
+
+/* ---------- Question-by-question feedback ---------- */
+.fb-list { display: grid; gap: 12px; margin-top: 4px; }
+
+.fb-item {
+    display: flex;
+    gap: 14px;
+    padding: 16px;
+    border: 1px solid var(--border-light);
+    border-left: 4px solid var(--green);
+    border-radius: 14px;
+    background: #f8fafc;
+}
+.fb-item.wrong { border-left-color: var(--orange); background: #fffdf5; }
+
+.fb-num {
+    flex: 0 0 32px;
+    height: 32px;
+    border-radius: 50%;
+    display: grid;
+    place-items: center;
+    font-weight: 800;
+    font-size: 14px;
+    color: #065f46;
+    background: var(--green-bg);
+}
+.fb-item.wrong .fb-num { color: #92400e; background: var(--orange-bg); }
+
+.fb-body { flex: 1; min-width: 0; }
+.fb-top { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+.fb-top .fb-result { margin-left: auto; font-size: 11px; padding: 3px 8px; }
+
+.fb-question { margin: 10px 0 8px; font-size: 15px; font-weight: 600; color: var(--text-dark); }
+
+.fb-answer {
+    display: inline-block;
+    font-size: 13px;
+    color: var(--text-muted);
+    background: #fff;
+    border: 1px dashed var(--border-light);
+    border-radius: 8px;
+    padding: 6px 10px;
+}
+.fb-answer strong { color: var(--primary); }
+
+.fb-mistake {
+    margin-top: 10px;
+    font-size: 13px;
+    line-height: 1.5;
+    color: #92400e;
+    background: var(--orange-bg);
+    border-radius: 8px;
+    padding: 8px 12px;
+}
+
+@media (max-width: 640px) {
+    .fb-item { flex-direction: column; }
+    .fb-top .fb-result { margin-left: 0; }
+}
