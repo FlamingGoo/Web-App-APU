@@ -231,7 +231,7 @@ namespace MantapBasesWebForm
             {
                 if (!HasPrevious) return "First attempt on this topic";
                 if (Change > 0) return "↑ +" + Change + "% from your last attempt";
-                if (Change < 0) return "↓ " + Change + "% from your last attempt";
+                if (Change < 0) return "↓ −" + Math.Abs(Change) + "% from your last attempt";
                 return "Same score as your last attempt";
             }
         }
