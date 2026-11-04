@@ -127,6 +127,9 @@
     <Content Include="ManageStudents.aspx" />
     <Content Include="Settings.aspx" />
     <!-- Pupil module (Pupil Dashboard, Topic List, Lesson, Feedback) -->
+    <Content Include="PupilProgress.aspx" />
+    <Content Include="QuizFeedback.aspx" />
+    <Content Include="css\pupil-progress.css" />
     <Content Include="Pupil.master" />
     <Content Include="PupilDashboard.aspx" />
     <Content Include="PupilTopics.aspx" />
@@ -304,6 +307,10 @@
     <Compile Include="PupilFeedback.aspx.designer.cs">
       <DependentUpon>PupilFeedback.aspx</DependentUpon>
     </Compile>
+    <Compile Include="PupilProgress.aspx.cs"><DependentUpon>PupilProgress.aspx</DependentUpon></Compile>
+    <Compile Include="PupilProgress.aspx.designer.cs"><DependentUpon>PupilProgress.aspx</DependentUpon></Compile>
+    <Compile Include="QuizFeedback.aspx.cs"><DependentUpon>QuizFeedback.aspx</DependentUpon></Compile>
+    <Compile Include="QuizFeedback.aspx.designer.cs"><DependentUpon>QuizFeedback.aspx</DependentUpon></Compile>
     <Compile Include="Data\PupilData.cs" />
     <Compile Include="Data\Auth.cs" />
     <Compile Include="Data\DatabaseInitializer.cs" />

@@ -38,6 +38,7 @@
                     </asp:PlaceHolder>
                     <% if (MantapBasesWebForm.Auth.IsSignedIn && !MantapBasesWebForm.Auth.IsAdmin) { %>
                         <a href="PupilDashboard.aspx" class="btn btn-solid">My Dashboard</a>
+                        <a href="PupilProgress.aspx" class="btn btn-outline">My Progress</a>
                     <% } %>
                     <span class="inline-form">
                         <asp:LinkButton ID="lnkLogout" runat="server" CssClass="btn btn-outline" CausesValidation="false" OnClick="lnkLogout_Click">Logout</asp:LinkButton>
