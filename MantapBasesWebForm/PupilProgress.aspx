@@ -137,7 +137,8 @@
                                     <td>
                                         <div class="mg-actions">
                                             <% if (h.NoteCount > 0) { %><span class="note-count">🗒️ <%: h.NoteCount %> note<%: h.NoteCount == 1 ? "" : "s" %></span><% } %>
-                                            <a class="mg-btn sm primary" href="QuizFeedback.aspx?attempt=<%: h.Id %>">View feedback</a>
+                                            <a class="mg-btn sm primary" href="QuizResult.aspx?attempt=<%: h.Id %>">View result</a>
+                                            <a class="mg-btn sm" href="AnswerReview.aspx?attempt=<%: h.Id %>">Review answers</a>
                                         </div>
                                     </td>
                                 </tr>

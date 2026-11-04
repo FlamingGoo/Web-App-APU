@@ -73,7 +73,7 @@
                 <ul class="list">
                     <% foreach (var a in RecentAttempts) { %>
                         <li>
-                            <a href="PupilFeedback.aspx?attemptId=<%= a.Id %>">
+                            <a href="QuizResult.aspx?attempt=<%= a.Id %>">
                                 <strong><%: a.QuizTitle %></strong>
                                 <small><%: a.TopicName %> · <%: a.AttemptedAtLocal.ToString("d MMM yyyy") %></small>
                             </a>

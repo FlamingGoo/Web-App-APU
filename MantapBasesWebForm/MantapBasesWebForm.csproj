@@ -131,6 +131,11 @@
     <Content Include="QuizFeedback.aspx" />
     <Content Include="css\pupil-progress.css" />
     <Content Include="Pupil.master" />
+    <Content Include="AttemptQuiz.aspx" />
+    <Content Include="QuizQuestion.aspx" />
+    <Content Include="QuizResult.aspx" />
+    <Content Include="AnswerReview.aspx" />
+    <Content Include="css\quiz.css" />
     <Content Include="PupilDashboard.aspx" />
     <Content Include="PupilTopics.aspx" />
     <Content Include="PupilLesson.aspx" />
@@ -312,6 +317,11 @@
     <Compile Include="QuizFeedback.aspx.cs"><DependentUpon>QuizFeedback.aspx</DependentUpon></Compile>
     <Compile Include="QuizFeedback.aspx.designer.cs"><DependentUpon>QuizFeedback.aspx</DependentUpon></Compile>
     <Compile Include="Data\PupilData.cs" />
+    <Compile Include="Data\QuizData.cs" />
+    <Compile Include="AttemptQuiz.aspx.cs"><DependentUpon>AttemptQuiz.aspx</DependentUpon></Compile>
+    <Compile Include="QuizQuestion.aspx.cs"><DependentUpon>QuizQuestion.aspx</DependentUpon></Compile>
+    <Compile Include="QuizResult.aspx.cs"><DependentUpon>QuizResult.aspx</DependentUpon></Compile>
+    <Compile Include="AnswerReview.aspx.cs"><DependentUpon>AnswerReview.aspx</DependentUpon></Compile>
     <Compile Include="Data\Auth.cs" />
     <Compile Include="Data\DatabaseInitializer.cs" />
     <Compile Include="Data\Db.cs" />

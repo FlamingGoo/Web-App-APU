@@ -12,6 +12,9 @@
     <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600..800&display=swap" rel="stylesheet">
 
     <link rel="stylesheet" runat="server" href="~/css/pupil.css" />
+    <% if (ActiveNav == "quiz") { %>
+    <link rel="stylesheet" href="<%: ResolveUrl("~/css/quiz.css") %>" />
+    <% } %>
     <% if (ActiveNav == "progress") { %>
     <link rel="stylesheet" href="<%: ResolveUrl("~/css/admindashboard.css") %>" />
     <link rel="stylesheet" href="<%: ResolveUrl("~/css/pupil-progress.css") %>" />
@@ -19,6 +22,9 @@
 </head>
 <body>
     <form id="form1" runat="server">
+        <% if (Page is MantapBasesWebForm.QuizPageBase) { %>
+        <input type="hidden" name="QuizFormToken" value="<%: ((MantapBasesWebForm.QuizPageBase)Page).QuizFormToken %>" />
+        <% } %>
         <div class="app-layout">
 
             <!-- PUPIL SIDEBAR (same layout as the admin sidebar) -->
@@ -46,7 +52,7 @@
                             <svg width="20" height="20" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253" /></svg>
                             Topics
                         </a>
-                        <a href="<%: MantapBasesWebForm.PupilLinks.Quiz %>" class="nav-item">
+                        <a href="<%: MantapBasesWebForm.PupilLinks.Quiz %>" class="<%: NavClass("quiz") %>">
                             <svg width="20" height="20" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M11 5H6a2 2 0 00-2 2v11a2 2 0 002 2h11a2 2 0 002-2v-5m-1.414-9.414a2 2 0 112.828 2.828L11.828 15H9v-2.828l8.586-8.586z" /></svg>
                             Questions / Quiz
                         </a>
