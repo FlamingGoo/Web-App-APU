@@ -44,6 +44,7 @@ namespace MantapBasesWebForm
         public int Score { get; set; }
         public string Status { get; set; }
         public DateTime AttemptedAt { get; set; }
+        public int NoteCount { get; set; }          // notes the pupil wrote on this attempt
 
         public bool IsPending { get { return Status == "Pending Review"; } }
         public string StatusKey { get { return IsPending ? "pending" : "completed"; } }
@@ -144,6 +145,7 @@ namespace MantapBasesWebForm
 
             PassMark = SettingsService.Get().PassMark;
 
+            PupilNotes.EnsureTable();   // the history shows how many notes each attempt has
             LoadSummary();
             LoadTopics();
             LoadHistory();
@@ -213,7 +215,8 @@ namespace MantapBasesWebForm
         {
             History = Db.Query(
                 @"SELECT TOP (50) a.Id, a.QuizTitle, a.ScorePercent, a.Status, a.AttemptedAt,
-                         t.Name AS TopicName, t.BadgeClass
+                         t.Name AS TopicName, t.BadgeClass,
+                         (SELECT COUNT(*) FROM PupilNotes n WHERE n.AttemptId = a.Id AND n.UserId = a.UserId) AS NoteCount
                   FROM QuizAttempts a
                   LEFT JOIN Topics t ON t.Id = a.TopicId
                   WHERE a.UserId = @p0
@@ -226,7 +229,8 @@ namespace MantapBasesWebForm
                     Status = r.StrOrEmpty("Status"),
                     AttemptedAt = r.Date("AttemptedAt"),
                     TopicName = r.Str("TopicName") ?? "—",
-                    BadgeClass = r.Str("BadgeClass") ?? "badge-base2"
+                    BadgeClass = r.Str("BadgeClass") ?? "badge-base2",
+                    NoteCount = r.Int("NoteCount")
                 },
                 Pupil.Id);
 
