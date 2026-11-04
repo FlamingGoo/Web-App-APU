@@ -1,4 +1,4 @@
-﻿<%@ Page Language="C#" AutoEventWireup="true" CodeBehind="Default.aspx.cs" Inherits="MantapBasesWebForm.DefaultPage" %>
+<%@ Page Language="C#" AutoEventWireup="true" CodeBehind="Default.aspx.cs" Inherits="MantapBasesWebForm.DefaultPage" %>
 <!DOCTYPE html>
 <html lang="en">
 <head runat="server">
@@ -36,6 +36,9 @@
                     <asp:PlaceHolder ID="phAdminLink" runat="server">
                         <a href="AdminDashboard.aspx" class="btn btn-solid">Dashboard</a>
                     </asp:PlaceHolder>
+                    <% if (!MantapBasesWebForm.Auth.IsAdmin) { %>
+                    <a href="PupilProgress.aspx" class="btn btn-solid">My Progress</a>
+                    <% } %>
                     <span class="inline-form">
                         <asp:LinkButton ID="lnkLogout" runat="server" CssClass="btn btn-outline" CausesValidation="false" OnClick="lnkLogout_Click">Logout</asp:LinkButton>
                     </span>
@@ -60,6 +63,9 @@
                         <asp:PlaceHolder ID="phHeroAdmin" runat="server">
                             <a href="AdminDashboard.aspx" class="btn btn-solid btn-lg">Go to Dashboard</a>
                         </asp:PlaceHolder>
+                        <% if (!MantapBasesWebForm.Auth.IsAdmin) { %>
+                        <a href="PupilProgress.aspx" class="btn btn-solid btn-lg">View My Progress</a>
+                        <% } %>
                         <a href="#features" class="btn btn-ghost btn-lg">Explore Features</a>
                     </asp:PlaceHolder>
                     <asp:PlaceHolder ID="phHeroGuest" runat="server">

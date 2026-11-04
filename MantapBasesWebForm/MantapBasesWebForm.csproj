@@ -1,4 +1,4 @@
-﻿<?xml version="1.0" encoding="utf-8"?>
+<?xml version="1.0" encoding="utf-8"?>
 <Project ToolsVersion="12.0" DefaultTargets="Build" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
   <Import Project="packages\Microsoft.CodeDom.Providers.DotNetCompilerPlatform.2.0.1\build\net46\Microsoft.CodeDom.Providers.DotNetCompilerPlatform.props" Condition="Exists('packages\Microsoft.CodeDom.Providers.DotNetCompilerPlatform.2.0.1\build\net46\Microsoft.CodeDom.Providers.DotNetCompilerPlatform.props')" />
   <Import Project="$(MSBuildExtensionsPath)\$(MSBuildToolsVersion)\Microsoft.Common.props" Condition="Exists('$(MSBuildExtensionsPath)\$(MSBuildToolsVersion)\Microsoft.Common.props')" />
@@ -126,10 +126,14 @@
     <Content Include="ManageQuestions.aspx" />
     <Content Include="ManageStudents.aspx" />
     <Content Include="Settings.aspx" />
+    <Content Include="Pupil.master" />
+    <Content Include="PupilProgress.aspx" />
+    <Content Include="QuizFeedback.aspx" />
     <Content Include="css\admindashboard.css" />
     <Content Include="css\home.css" />
     <Content Include="css\loginpage.css" />
     <Content Include="css\register.css" />
+    <Content Include="css\pupil.css" />
     <Content Include="js\admindashboard.js" />
     <Content Include="js\login.js" />
     <Content Include="js\managecontent.js" />
@@ -259,6 +263,24 @@
     </Compile>
     <Compile Include="Settings.aspx.designer.cs">
       <DependentUpon>Settings.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="Pupil.master.cs">
+      <DependentUpon>Pupil.master</DependentUpon>
+    </Compile>
+    <Compile Include="Pupil.master.designer.cs">
+      <DependentUpon>Pupil.master</DependentUpon>
+    </Compile>
+    <Compile Include="PupilProgress.aspx.cs">
+      <DependentUpon>PupilProgress.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="PupilProgress.aspx.designer.cs">
+      <DependentUpon>PupilProgress.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="QuizFeedback.aspx.cs">
+      <DependentUpon>QuizFeedback.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="QuizFeedback.aspx.designer.cs">
+      <DependentUpon>QuizFeedback.aspx</DependentUpon>
     </Compile>
     <Compile Include="Data\Auth.cs" />
     <Compile Include="Data\DatabaseInitializer.cs" />
