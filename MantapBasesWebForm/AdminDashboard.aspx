@@ -214,7 +214,7 @@
 
                         <div class="table-footer">
                             <span>Showing latest <%: RecentAttempts.Count %> of <%: TotalAttempts.ToString("N0") %> quiz attempts</span>
-                            <a href="#" class="link-more">View All Records →</a>
+                            <a href="ManageStudents.aspx" class="link-more">View student progress →</a>
                         </div>
                     </section>
 
@@ -259,7 +259,6 @@
                                 <h3>Teaching Tips</h3>
                             </div>
                             <p><%: TipText %></p>
-                            <a href="#" class="tips-link">Open Teaching Resource Module →</a>
                         </div>
                         <% } %>
 

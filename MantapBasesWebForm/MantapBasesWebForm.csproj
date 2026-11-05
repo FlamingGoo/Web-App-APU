@@ -1,4 +1,4 @@
-﻿<?xml version="1.0" encoding="utf-8"?>
+<?xml version="1.0" encoding="utf-8"?>
 <Project ToolsVersion="12.0" DefaultTargets="Build" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
   <Import Project="packages\Microsoft.CodeDom.Providers.DotNetCompilerPlatform.2.0.1\build\net46\Microsoft.CodeDom.Providers.DotNetCompilerPlatform.props" Condition="Exists('packages\Microsoft.CodeDom.Providers.DotNetCompilerPlatform.2.0.1\build\net46\Microsoft.CodeDom.Providers.DotNetCompilerPlatform.props')" />
   <Import Project="$(MSBuildExtensionsPath)\$(MSBuildToolsVersion)\Microsoft.Common.props" Condition="Exists('$(MSBuildExtensionsPath)\$(MSBuildToolsVersion)\Microsoft.Common.props')" />
@@ -56,6 +56,7 @@
     <Reference Include="System.Web" />
     <Reference Include="System.Xml" />
     <Reference Include="System.Configuration" />
+    <Reference Include="System.Net.Http" />
     <Reference Include="System.Web.Services" />
     <Reference Include="System.EnterpriseServices" />
     <Reference Include="System.Web.DynamicData" />
@@ -132,6 +133,7 @@
     <Content Include="css\pupil-progress.css" />
     <Content Include="Pupil.master" />
     <Content Include="AttemptQuiz.aspx" />
+    <Content Include="QuizImprove.aspx" />
     <Content Include="QuizQuestion.aspx" />
     <Content Include="QuizResult.aspx" />
     <Content Include="AnswerReview.aspx" />
@@ -309,15 +311,14 @@
       <DependentUpon>PupilFeedback.aspx</DependentUpon>
       <SubType>ASPXCodeBehind</SubType>
     </Compile>
-    <Compile Include="PupilFeedback.aspx.designer.cs">
-      <DependentUpon>PupilFeedback.aspx</DependentUpon>
-    </Compile>
     <Compile Include="PupilProgress.aspx.cs"><DependentUpon>PupilProgress.aspx</DependentUpon></Compile>
     <Compile Include="PupilProgress.aspx.designer.cs"><DependentUpon>PupilProgress.aspx</DependentUpon></Compile>
     <Compile Include="QuizFeedback.aspx.cs"><DependentUpon>QuizFeedback.aspx</DependentUpon></Compile>
-    <Compile Include="QuizFeedback.aspx.designer.cs"><DependentUpon>QuizFeedback.aspx</DependentUpon></Compile>
     <Compile Include="Data\PupilData.cs" />
     <Compile Include="Data\QuizData.cs" />
+    <Compile Include="Data\PupilNotes.cs" />
+    <Compile Include="Data\ImprovementReports.cs" />
+    <Compile Include="QuizImprove.aspx.cs"><DependentUpon>QuizImprove.aspx</DependentUpon></Compile>
     <Compile Include="AttemptQuiz.aspx.cs"><DependentUpon>AttemptQuiz.aspx</DependentUpon></Compile>
     <Compile Include="QuizQuestion.aspx.cs"><DependentUpon>QuizQuestion.aspx</DependentUpon></Compile>
     <Compile Include="QuizResult.aspx.cs"><DependentUpon>QuizResult.aspx</DependentUpon></Compile>

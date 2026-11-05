@@ -88,7 +88,7 @@
                 <div class="stack mt">
                     <a href="PupilTopics.aspx" class="btn btn-primary">📚 Browse topics</a>
                     <a href="<%: MantapBasesWebForm.PupilLinks.Quiz %>" class="btn btn-soft">📝 Attempt a quiz</a>
-                    <a href="PupilFeedback.aspx" class="btn btn-soft">💬 View feedback</a>
+                    <a href="PupilProgress.aspx" class="btn btn-soft">View my progress</a>
                 </div>
             </section>
         </div>

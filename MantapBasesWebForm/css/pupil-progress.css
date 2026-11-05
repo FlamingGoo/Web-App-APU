@@ -79,54 +79,5 @@
     .fb-top .fb-result { margin-left: 0; }
 }
 
-/* ---------- My notes & questions (Quiz Feedback) ---------- */
-.note-form {
-    border: 1px solid var(--border-light);
-    border-radius: 14px;
-    padding: 18px;
-    background: #f8fafc;
-    margin-bottom: 16px;
-}
-.note-form-title { margin: 0 0 12px; font-size: 15px; color: var(--text-dark); }
-.note-form select,
-.note-form textarea {
-    width: 100%;
-    box-sizing: border-box;
-    padding: 10px 12px;
-    border: 1px solid var(--border-light);
-    border-radius: 10px;
-    font: inherit;
-    font-size: 14px;
-    background: #fff;
-    color: var(--text-dark);
-}
-.note-form textarea { resize: vertical; min-height: 96px; line-height: 1.5; }
-.note-form select:focus,
-.note-form textarea:focus {
-    outline: none;
-    border-color: var(--primary-light);
-    box-shadow: 0 0 0 3px rgba(99, 102, 241, 0.15);
-}
-.note-form .invalid { border-color: var(--red) !important; background: #fff7f7; }
-.note-form .pm-error { color: var(--red); font-size: 12px; }
-.note-meta { display: flex; justify-content: space-between; gap: 12px; margin-top: 4px; }
-.note-counter { color: var(--text-muted); font-size: 12px; margin-left: auto; white-space: nowrap; }
-.note-counter.over { color: var(--red); font-weight: 700; }
-
-.note-list { display: grid; gap: 10px; }
-.note-item {
-    border: 1px solid var(--border-light);
-    border-radius: 12px;
-    padding: 14px 16px;
-    background: #fff;
-}
-.note-item.editing { border-color: var(--primary-light); box-shadow: 0 0 0 3px rgba(99, 102, 241, 0.12); }
-.note-top { display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap; }
-.note-type { font-size: 12px; font-weight: 700; padding: 3px 10px; border-radius: 999px; background: var(--purple-bg); color: #5b21b6; }
-.note-type.note-revise { background: var(--orange-bg); color: #92400e; }
-.note-type.note-question { background: var(--blue-bg); color: #1e40af; }
-.note-text { margin: 10px 0 12px; font-size: 14px; line-height: 1.55; color: var(--text-dark); white-space: pre-wrap; word-break: break-word; }
-.note-item .mg-actions { justify-content: flex-start; }
-
 /* notes badge in the Quiz History table (My Progress) */
 .note-count { font-size: 11px; color: var(--text-muted); white-space: nowrap; }

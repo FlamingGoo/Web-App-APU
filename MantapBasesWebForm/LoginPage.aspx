@@ -82,7 +82,6 @@
                     <div class="field">
                         <div class="label-row">
                             <label for="password">Password</label>
-                            <a href="#" class="link">Forgot password?</a>
                         </div>
                         <div class="pw-wrap">
                             <input type="password" id="password" name="Password"
@@ -104,8 +103,8 @@
                 <div class="demo-box">
                     <span>Demo accounts</span>
                     <div>
-                        <a href="#" id="pupilDemo">Student</a>
-                        <a href="#" id="adminDemo">Admin</a>
+                        <button type="button" id="pupilDemo">Student</button>
+                        <button type="button" id="adminDemo">Admin</button>
                     </div>
                 </div>
 

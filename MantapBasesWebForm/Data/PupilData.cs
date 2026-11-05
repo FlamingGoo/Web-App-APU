@@ -16,7 +16,6 @@ namespace MantapBasesWebForm
     {
         public const string Quiz = "AttemptQuiz.aspx";       // Attempt Quiz page
         public const string Progress = "PupilProgress.aspx"; // Pupil Progress page
-        public const string Profile = "PupilProfile.aspx";   // Pupil Profile page
     }
 
     public class PupilTopicVm

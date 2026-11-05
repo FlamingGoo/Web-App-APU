@@ -7,6 +7,70 @@ document.querySelectorAll('.menu-btn').forEach(function (btn) {
     });
 });
 
+// Student account menu and profile dialog
+(function () {
+    var menu = document.getElementById('pupilProfileMenu');
+    if (!menu) return;
+
+    var toggle = document.getElementById('pupilProfileToggle');
+    var dropdown = document.getElementById('pupilProfileDropdown');
+    var dialog = document.getElementById('pupilProfileDialog');
+
+    function setExpanded(expanded) {
+        dropdown.classList.toggle('open', expanded);
+        toggle.setAttribute('aria-expanded', String(expanded));
+    }
+
+    toggle.addEventListener('click', function () {
+        setExpanded(!dropdown.classList.contains('open'));
+    });
+    document.addEventListener('click', function (event) {
+        if (!menu.contains(event.target)) setExpanded(false);
+    });
+    menu.addEventListener('keydown', function (event) {
+        if (event.key === 'Escape' && dropdown.classList.contains('open')) {
+            setExpanded(false);
+            toggle.focus();
+        }
+    });
+    function showTab(name) {
+        dialog.querySelectorAll('.modal-tab').forEach(function (tab) {
+            tab.classList.toggle('active', tab.dataset.tab === name);
+        });
+        dialog.querySelectorAll('.modal-pane').forEach(function (pane) {
+            var active = pane.dataset.pane === name;
+            pane.classList.toggle('active', active);
+            pane.querySelectorAll('input').forEach(function (input) {
+                input.disabled = !active;
+            });
+        });
+    }
+
+    function openProfile(name) {
+        setExpanded(false);
+        showTab(name);
+        dialog.showModal();
+    }
+    menu.querySelectorAll('[data-pupil-profile-tab]').forEach(function (button) {
+        button.addEventListener('click', function () {
+            openProfile(button.dataset.pupilProfileTab);
+        });
+    });
+    dialog.querySelectorAll('.modal-tab').forEach(function (tab) {
+        tab.addEventListener('click', function () { showTab(tab.dataset.tab); });
+    });
+    dialog.querySelectorAll('[data-close-modal], #pupilProfileClose').forEach(function (button) {
+        button.addEventListener('click', function () { dialog.close(); });
+    });
+    dialog.addEventListener('close', function () {
+        dialog.querySelectorAll('input[type="password"]').forEach(function (input) {
+            input.value = '';
+        });
+        toggle.focus();
+    });
+    if (dialog.dataset.openTab) openProfile(dialog.dataset.openTab);
+})();
+
 // Base converter on the lesson page
 (function () {
     var num = document.getElementById('cNum');

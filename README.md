@@ -25,7 +25,8 @@ The starter content covers:
 - Multiple-choice questions, a countdown, and a question navigator for revisiting answers.
 - Server-side grading, saved results, and protection against duplicate submissions.
 - Answer review showing submitted answers, correctness, and worked explanations for mistakes.
-- Progress history, improvement tips, personal notes, and a rating/comment form.
+- Progress history, per-attempt improvement tips, and private notes in Answer Review.
+- Saved AI improvement reports with strengths, areas to practise, a revision plan, and lesson links. Open **How to improve** on a quiz card, then generate the report for that attempt.
 
 ### Admin portal
 
@@ -75,6 +76,14 @@ These accounts are seeded when the `Users` table is empty. Existing accounts and
 
 The app also supports sample activity for demonstration. These credentials are for local assignment demonstrations.
 
+### Optional AI improvement reports
+
+Set `DEEPSEEK_API_KEY` in the environment of the process that starts Visual Studio or IIS Express. Restart an already-running process after setting it. The key is read only by the server; do not add it to source files or `Web.config`.
+
+Reports use `deepseek-flash` with thinking enabled, an input targeted at roughly 2,000 tokens, and a 2,000-token total output cap including thinking. They are generated only when the student presses the generation button. One successful report is stored per attempt in `QuizImprovementReports`, so reopening it does not call the API. Failed requests are not retried automatically.
+
+The report page provides **Revise topic** and **Retry quiz** actions; retrying respects the lesson requirements and configured attempt limit. Personalised advice is unavailable while the administrator has hidden answer review. Without a configured key or if generation fails, basic revision tips remain available.
+
 ## Try the quiz flow
 
 1. Sign in using the **Student** tab.
@@ -101,10 +110,9 @@ MantapBasesWebForm/
 ├── AttemptQuiz.aspx         Quiz selection
 ├── QuizQuestion.aspx        Question and answer navigation
 ├── QuizResult.aspx          Saved score and result summary
-├── AnswerReview.aspx        Submitted answers and worked explanations
+├── AnswerReview.aspx        Submitted answers, worked explanations, and private notes
+├── QuizImprove.aspx         Saved AI improvement reports and revision/retry actions
 ├── PupilProgress.aspx       Quiz history and topic performance
-├── QuizFeedback.aspx        Improvement tips and personal notes
-├── PupilFeedback.aspx       Earlier feedback view and rating/comment form
 ├── Manage*.aspx             Admin topic, question, and student management
 ├── Settings.aspx            Admin configuration and reports
 ├── css/                     Page styles
@@ -115,11 +123,9 @@ Submitted attempts and answers are stored in SQL Server. Unfinished quizzes are 
 
 ## Current limitations
 
-- The admin sidebar's **Progress Records** link and dashboard's **View All Records** link are placeholders. Individual records work through **Manage Students → Progress**.
-- The student **Profile** link points to a page that has not been added yet.
-- Student ratings and comments are stored in `PupilFeedback`; an admin viewer has not been implemented.
+- Old Feedback links redirect to Quiz Result or Answer Review.
 - Older demo attempts do not contain the student's original submitted answer. Answer review labels those answers as not recorded.
-- AI-generated improvement reports are planned. The current improvement advice uses built-in rules and makes no AI API calls.
+- The short AI report has a fixed output budget. If generation is interrupted or incomplete, the student can explicitly retry; failed generation is limited to three requests per attempt, with a short wait between requests.
 
 ## Troubleshooting
 

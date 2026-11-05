@@ -19,6 +19,7 @@
             <% } else if (AtLimit(topic)) { %><p class="quiz-caption">Attempt limit reached. You can still review your results in My Progress.</p><a class="quiz-button secondary full" href="PupilProgress.aspx">View progress</a>
             <% } else if (Active != null) { %><button type="button" class="quiz-button full" disabled>Another quiz is in progress</button>
             <% } else { %><button class="quiz-button full" name="TopicId" value="<%: topic.Id %>" type="submit">Start quiz <span aria-hidden="true">→</span></button><% } %>
+            <% if (Attempts[topic.Id] > 0) { %><a class="quiz-improve-link" href="QuizImprove.aspx?topicId=<%: topic.Id %>">How to improve <span aria-hidden="true">↗</span></a><% } else { %><p class="quiz-caption">Complete a quiz to get personalised tips.</p><% } %>
         </section>
     <% } %>
     </div>

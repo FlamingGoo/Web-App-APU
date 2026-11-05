@@ -1,6 +1,6 @@
 /* =====================================================
    PUPIL PAGES THEME (matches admindashboard.css)
-   Used by: Pupil.master, PupilDashboard, PupilTopics, PupilLesson, PupilFeedback (.aspx)
+   Used by: Pupil.master, PupilDashboard, PupilTopics, PupilLesson, AnswerReview (.aspx)
    ===================================================== */
 :root {
     --bg-main: #f8fafc;
@@ -136,6 +136,344 @@ h3 { font-size: 15px; font-weight: 700; }
     display: grid; place-items: center; cursor: pointer; position: relative; color: var(--text-muted);
 }
 .user-profile { display: flex; align-items: center; gap: 12px; }
+.profile-menu {
+    position: relative;
+}
+
+button.user-profile {
+    background: none;
+    border: 0;
+    font: inherit;
+    color: inherit;
+    cursor: pointer;
+    padding: 4px 8px;
+    border-radius: 14px;
+    transition: background 0.2s;
+}
+
+    button.user-profile:hover {
+        background: #f1f5f9;
+    }
+
+.avatar {
+    font-size: 13px;
+    font-weight: 700;
+    letter-spacing: 0.5px;
+}
+
+.profile-dropdown .avatar-lg {
+    width: 44px;
+    height: 44px;
+    background: var(--primary-gradient);
+    flex-shrink: 0;
+}
+
+/* Dropdown */
+.profile-dropdown {
+    position: absolute;
+    right: 0;
+    top: calc(100% + 10px);
+    width: 270px;
+    background: #fff;
+    border: 1px solid var(--border-light);
+    border-radius: 16px;
+    box-shadow: 0 20px 50px rgba(15, 23, 42, 0.15);
+    padding: 8px;
+    opacity: 0;
+    visibility: hidden;
+    transform: translateY(-6px);
+    transition: opacity 0.18s, transform 0.18s, visibility 0.18s;
+    z-index: 60;
+}
+
+    .profile-dropdown.open {
+        opacity: 1;
+        visibility: visible;
+        transform: translateY(0);
+    }
+
+.dropdown-head {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 10px 10px 14px;
+    margin-bottom: 6px;
+    border-bottom: 1px solid var(--border-light);
+}
+
+    .dropdown-head > div:last-child {
+        min-width: 0;
+    }
+
+    .dropdown-head strong {
+        display: block;
+        font-size: 14px;
+    }
+
+    .dropdown-head small {
+        font-size: 12px;
+        color: var(--text-muted);
+        word-break: break-all;
+    }
+
+.dropdown-item {
+    display: block;
+    width: 100%;
+    text-align: left;
+    background: none;
+    border: 0;
+    font: inherit;
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--text-dark);
+    padding: 10px 12px;
+    border-radius: 10px;
+    cursor: pointer;
+}
+
+    .dropdown-item:hover {
+        background: #f1f5f9;
+    }
+
+.modal-card {
+    position: relative;
+    width: 100%;
+    max-width: 520px;
+    max-height: 92vh;
+    overflow-y: auto;
+    background: #fff;
+    border-radius: 22px;
+    padding: 28px;
+    box-shadow: 0 30px 80px rgba(15, 23, 42, 0.35);
+    animation: modalIn 0.22s ease;
+}
+
+@keyframes modalIn {
+    from {
+        opacity: 0;
+        transform: translateY(14px) scale(0.98);
+    }
+
+    to {
+        opacity: 1;
+        transform: none;
+    }
+}
+
+.modal-close {
+    position: absolute;
+    top: 14px;
+    right: 16px;
+    width: 34px;
+    height: 34px;
+    border: 0;
+    border-radius: 50%;
+    background: #f1f5f9;
+    color: var(--text-muted);
+    font-size: 22px;
+    line-height: 1;
+    cursor: pointer;
+}
+
+    .modal-close:hover {
+        background: var(--border-light);
+    }
+
+.modal-header {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    margin-bottom: 20px;
+    padding-right: 30px;
+}
+
+    .modal-header h2 {
+        font-size: 20px;
+        font-weight: 800;
+    }
+
+    .modal-header p {
+        font-size: 13px;
+        color: var(--text-muted);
+        margin-top: 2px;
+        word-break: break-all;
+    }
+
+.modal-tabs {
+    display: flex;
+    gap: 4px;
+    background: #f1f5f9;
+    padding: 4px;
+    border-radius: 12px;
+    margin-bottom: 20px;
+}
+
+.modal-tab {
+    flex: 1;
+    border: 0;
+    background: none;
+    font: inherit;
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--text-muted);
+    padding: 9px;
+    border-radius: 9px;
+    cursor: pointer;
+}
+
+    .modal-tab.active {
+        background: #fff;
+        color: var(--primary);
+        box-shadow: 0 1px 3px rgba(15, 23, 42, 0.12);
+    }
+
+.modal-pane {
+    display: none;
+}
+
+    .modal-pane.active {
+        display: block;
+    }
+
+/* Read-only info */
+.pm-info {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 10px;
+    margin-bottom: 20px;
+}
+
+    .pm-info > div {
+        background: var(--bg-main);
+        border: 1px solid var(--border-light);
+        border-radius: 12px;
+        padding: 10px 12px;
+    }
+
+    .pm-info span {
+        display: block;
+        font-size: 11px;
+        color: var(--text-muted);
+        margin-bottom: 2px;
+    }
+
+    .pm-info strong {
+        font-size: 13px;
+        word-break: break-word;
+    }
+
+/* Form */
+.pm-field {
+    margin-bottom: 14px;
+}
+
+    .pm-field label {
+        display: block;
+        font-size: 13px;
+        font-weight: 600;
+        margin-bottom: 6px;
+    }
+
+    .pm-field input {
+        width: 100%;
+        padding: 11px 14px;
+        font: inherit;
+        font-size: 14px;
+        border: 1px solid var(--border-light);
+        border-radius: 10px;
+        background: #fff;
+        outline: none;
+        transition: border-color 0.2s, box-shadow 0.2s;
+    }
+
+        .pm-field input:focus {
+            border-color: var(--primary);
+            box-shadow: 0 0 0 3px rgba(79, 70, 229, 0.15);
+        }
+
+.pm-error {
+    display: block;
+    min-height: 15px;
+    margin-top: 4px;
+    font-size: 12px;
+    color: var(--red);
+}
+
+.pm-alert {
+    padding: 10px 14px;
+    border-radius: 10px;
+    font-size: 13px;
+    font-weight: 500;
+    margin-bottom: 16px;
+}
+
+    .pm-alert.success {
+        background: var(--green-bg);
+        color: #065f46;
+    }
+
+    .pm-alert.error {
+        background: var(--red-bg);
+        color: #991b1b;
+    }
+
+.pm-actions {
+    display: flex;
+    justify-content: flex-end;
+    gap: 10px;
+    margin-top: 8px;
+}
+
+.pm-btn {
+    border: 0;
+    font: inherit;
+    font-size: 14px;
+    font-weight: 600;
+    padding: 11px 20px;
+    border-radius: 10px;
+    cursor: pointer;
+    transition: all 0.2s;
+}
+
+    .pm-btn.primary {
+        background: var(--primary-gradient);
+        color: #fff;
+    }
+
+        .pm-btn.primary:hover {
+            transform: translateY(-1px);
+            box-shadow: 0 8px 20px rgba(79, 70, 229, 0.35);
+        }
+
+    .pm-btn.ghost {
+        background: #f1f5f9;
+        color: var(--text-dark);
+    }
+
+        .pm-btn.ghost:hover {
+            background: var(--border-light);
+        }
+
+@media (max-width: 560px) {
+    .pm-info {
+        grid-template-columns: 1fr;
+    }
+
+    .modal-card {
+        padding: 22px;
+    }
+}
+.modal-header .avatar-xl {
+    width: 64px;
+    height: 64px;
+    flex-shrink: 0;
+}
+
+
+.modal-card.pupil-profile-dialog { border: 0; margin: auto; width: calc(100% - 40px); }
+.pupil-profile-dialog .pm-btn.primary { line-height: 1.2; }
+.pupil-profile-dialog::backdrop { background: rgba(15, 23, 42, 0.55); backdrop-filter: blur(4px); }
+body:has(.pupil-profile-dialog[open]) { overflow: hidden; }
 .user-details { text-align: right; }
 .user-details strong { display: block; font-size: 13px; line-height: 1.2; }
 .user-details small { font-size: 11px; color: var(--text-muted); }
@@ -317,7 +655,6 @@ input[type=submit].btn { -webkit-appearance: none; appearance: none; }
     .menu-btn { display: block; }
     .topbar-right { gap: 10px; }
     .topbar { padding: 0 16px; }
-    .user-details { display: none; }
     .page-body { padding: 18px 16px; }
     .topic-grid, .converter { grid-template-columns: 1fr; }
     h1 { font-size: 22px; }

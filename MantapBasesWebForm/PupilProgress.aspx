@@ -13,7 +13,7 @@
                     </div>
                     <% if (History.Count > 0) { %>
                     <div class="banner-actions">
-                        <a href="QuizFeedback.aspx?attempt=<%: History[0].Id %>" class="btn btn-banner-solid">View latest feedback →</a>
+                        <a href="QuizResult.aspx?attempt=<%: History[0].Id %>" class="btn btn-banner-solid">View latest result →</a>
                     </div>
                     <% } %>
                 </section>

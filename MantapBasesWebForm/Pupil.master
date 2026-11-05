@@ -11,7 +11,7 @@
     <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
     <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600..800&display=swap" rel="stylesheet">
 
-    <link rel="stylesheet" runat="server" href="~/css/pupil.css" />
+    <link rel="stylesheet" href="<%: ResolveUrl("~/css/pupil.css") %>?v=profile-4" />
     <% if (ActiveNav == "quiz") { %>
     <link rel="stylesheet" href="<%: ResolveUrl("~/css/quiz.css") %>" />
     <% } %>
@@ -30,7 +30,7 @@
             <!-- PUPIL SIDEBAR (same layout as the admin sidebar) -->
             <aside class="sidebar" id="sidebar">
                 <div class="sidebar-top">
-                    <a href="PupilDashboard.aspx" class="brand">
+                    <a href="Default.aspx" class="brand">
                         <span class="logo">Σ</span>
                         <div class="brand-text">
                             <span class="brand-title">MantapBases</span>
@@ -60,22 +60,10 @@
                             <svg width="20" height="20" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z" /></svg>
                             My Progress
                         </a>
-                        <a href="PupilFeedback.aspx" class="<%: NavClass("feedback") %>">
-                            <svg width="20" height="20" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 12h.01M12 12h.01M16 12h.01M21 12c0 4.418-4.03 8-9 8a9.863 9.863 0 01-4.255-.949L3 20l1.395-3.72C3.512 15.042 3 13.574 3 12c0-4.418 4.03-8 9-8s9 3.582 9 8z" /></svg>
-                            Feedback
-                        </a>
                     </nav>
 
                     <div class="nav-section-title">ACCOUNT</div>
                     <nav class="nav-menu">
-                        <a href="<%: MantapBasesWebForm.PupilLinks.Profile %>" class="nav-item">
-                            <svg width="20" height="20" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z" /></svg>
-                            Profile
-                        </a>
-                        <a href="Default.aspx" class="nav-item">
-                            <svg width="20" height="20" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6" /></svg>
-                            Home Page
-                        </a>
                         <asp:LinkButton ID="lnkLogout" runat="server" CssClass="nav-item nav-logout" CausesValidation="false"
                             OnClick="lnkLogout_Click">
                             <svg width="20" height="20" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 16l4-4m0 0l-4-4m4 4H7m6 4v1a3 3 0 01-3 3H6a3 3 0 01-3-3V7a3 3 0 013-3h4a3 3 0 013 3v1" /></svg>
@@ -116,13 +104,29 @@
                         <button type="button" class="icon-btn" aria-label="Notifications" title="No new notifications">
                             <svg width="20" height="20" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 17h5l-1.405-1.405A2.032 2.032 0 0118 14.158V11a6.002 6.002 0 00-4-5.659V5a2 2 0 10-4 0v.341C7.67 6.165 6 8.388 6 11v3.159c0 .538-.214 1.055-.595 1.436L4 17h5m6 0v1a3 3 0 11-6 0v-1m6 0H9" /></svg>
                         </button>
-                        <div class="user-profile">
-                            <div class="user-details">
-                                <strong><%: CurrentName %></strong>
-                                <small>Form 4 Pupil</small>
+                        <% if (ProfileUser != null) { %>
+                        <div class="profile-menu" id="pupilProfileMenu">
+                            <button type="button" class="user-profile" id="pupilProfileToggle"
+                                    aria-label="Student account" aria-expanded="false" aria-controls="pupilProfileDropdown">
+                                <div class="user-details">
+                                    <strong><%: CurrentName %></strong>
+                                    <small>Form 4 Pupil</small>
+                                </div>
+                                <div class="avatar"><%: CurrentInitials %></div>
+                            </button>
+                            <div class="profile-dropdown" id="pupilProfileDropdown">
+                                <div class="dropdown-head">
+                                    <div class="avatar avatar-lg"><%: CurrentInitials %></div>
+                                    <div>
+                                        <strong><%: CurrentName %></strong>
+                                        <small><%: ProfileUser.Email %></small>
+                                    </div>
+                                </div>
+                                <button type="button" class="dropdown-item" data-pupil-profile-tab="profile" aria-haspopup="dialog">View Profile</button>
+                                <button type="button" class="dropdown-item" data-pupil-profile-tab="security" aria-haspopup="dialog">Change Password</button>
                             </div>
-                            <div class="avatar"><%: CurrentInitials %></div>
                         </div>
+                        <% } %>
                     </div>
                 </header>
 
@@ -133,9 +137,104 @@
             </main>
         </div>
 
-        <script src="<%: ResolveUrl("~/js/pupil.js") %>"></script>
+    </form>
+
+    <% if (ProfileUser != null) { %>
+    <dialog class="modal-card pupil-profile-dialog" id="pupilProfileDialog" data-open-tab="<%: ProfileTab %>" aria-labelledby="profileTitle">
+        <form method="post">
+            <input type="hidden" name="PupilProfileToken" value="<%: ProfileToken %>" />
+            <% if (Page is MantapBasesWebForm.QuizPageBase) { %>
+            <input type="hidden" name="QuizFormToken" value="<%: ((MantapBasesWebForm.QuizPageBase)Page).QuizFormToken %>" />
+            <% } %>
+            <button type="button" class="modal-close" id="pupilProfileClose" aria-label="Close">&times;</button>
+
+            <div class="modal-header">
+                <div class="avatar avatar-xl"><%: CurrentInitials %></div>
+                <div>
+                    <h2 id="profileTitle"><%: CurrentName %></h2>
+                    <p><%: ProfileUser.Email %></p>
+                </div>
+            </div>
+
+            <div class="modal-tabs">
+                <button type="button" class="modal-tab active" data-tab="profile">Profile</button>
+                <button type="button" class="modal-tab" data-tab="security">Security</button>
+            </div>
+
+            <!-- PROFILE TAB -->
+            <div class="modal-pane active" data-pane="profile">
+                <% if (ProfileTab == "profile" && !string.IsNullOrEmpty(ProfileMessage)) { %>
+                <div class="pm-alert success"><%: ProfileMessage %></div>
+                <% } %>
+                <% if (ProfileTab == "profile" && !string.IsNullOrEmpty(ProfileError)) { %>
+                <div class="pm-alert error"><%: ProfileError %></div>
+                <% } %>
+
+                <div class="pm-info">
+                    <div><span>Username</span><strong><%: ProfileUser.Username %></strong></div>
+                    <div><span>Account type</span><strong><%: "Student" %></strong></div>
+                    <div><span>Member since</span><strong><%: ProfileUser.CreatedAt.ToString("d MMM yyyy") %></strong></div>
+                </div>
+
+                <div id="profileForm" >
+                    <div class="pm-field">
+                        <label for="editFullName">Full name</label>
+                        <input type="text" id="editFullName" name="EditFullName" maxlength="100" value="<%: EditName %>" autocomplete="name">
+                        <small class="pm-error" id="editFullNameError"></small>
+                    </div>
+                    <div class="pm-field">
+                        <label for="editEmail">Email address</label>
+                        <input type="email" id="editEmail" name="EditEmail" maxlength="100" value="<%: EditEmail %>" autocomplete="email">
+                        <small class="pm-error" id="editEmailError"></small>
+                    </div>
+                    <div class="pm-field">
+                        <label for="editSchool">School / class</label>
+                        <input type="text" id="editSchool" name="EditSchool" maxlength="150" value="<%: EditSchool %>">
+                        <small class="pm-error" id="editSchoolError"></small>
+                    </div>
+                    <div class="pm-actions">
+                        <button type="button" class="pm-btn ghost" data-close-modal>Cancel</button>
+                        <button type="submit" class="pm-btn primary" name="PupilAccountAction" value="profile">Save changes</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- SECURITY TAB -->
+            <div class="modal-pane" data-pane="security">
+                <% if (ProfileTab == "security" && !string.IsNullOrEmpty(ProfileMessage)) { %>
+                <div class="pm-alert success"><%: ProfileMessage %></div>
+                <% } %>
+                <% if (ProfileTab == "security" && !string.IsNullOrEmpty(ProfileError)) { %>
+                <div class="pm-alert error"><%: ProfileError %></div>
+                <% } %>
+
+                <div id="passwordForm"  data-minpw="<%: SiteInfo.MinPasswordLength %>">
+                    <div class="pm-field">
+                        <label for="currentPassword">Current password</label>
+                        <input type="password" id="currentPassword" name="CurrentPassword" autocomplete="current-password">
+                        <small class="pm-error" id="currentPasswordError"></small>
+                    </div>
+                    <div class="pm-field">
+                        <label for="newPassword">New password</label>
+                        <input type="password" id="newPassword" name="NewPassword" placeholder="Minimum <%: SiteInfo.MinPasswordLength %> characters" autocomplete="new-password">
+                        <small class="pm-error" id="newPasswordError"></small>
+                    </div>
+                    <div class="pm-field">
+                        <label for="confirmNewPassword">Confirm new password</label>
+                        <input type="password" id="confirmNewPassword" name="ConfirmNewPassword" autocomplete="new-password">
+                        <small class="pm-error" id="confirmNewPasswordError"></small>
+                    </div>
+                    <div class="pm-actions">
+                        <button type="button" class="pm-btn ghost" data-close-modal>Cancel</button>
+                        <button type="submit" class="pm-btn primary" name="PupilAccountAction" value="security">Update password</button>
+                    </div>
+                </div>
+            </div>
+        </form>
+    </dialog>
+    <% } %>
+        <script src="<%: ResolveUrl("~/js/pupil.js") %>?v=profile-4"></script>
         <asp:ContentPlaceHolder ID="Scripts" runat="server">
         </asp:ContentPlaceHolder>
-    </form>
 </body>
 </html>

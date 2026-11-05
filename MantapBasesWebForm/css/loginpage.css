@@ -448,7 +448,11 @@ label {
     color: var(--muted);
 }
 
-    .demo-box a {
+    .demo-box button {
+        background: none;
+        border: 0;
+        font: inherit;
+        cursor: pointer;
         color: #38bdf8;
         font-weight: 600;
         text-decoration: none;
@@ -456,7 +460,7 @@ label {
         transition: color 0.2s;
     }
 
-        .demo-box a:hover {
+        .demo-box button:hover {
             color: #7dd3fc;
             text-decoration: underline;
         }
